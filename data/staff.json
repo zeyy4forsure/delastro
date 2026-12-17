@@ -1,0 +1,57 @@
+{
+  "1464556652450807822": {
+    "autoSync": true,
+    "deduplicateMembers": true,
+    "roles": [
+      {
+        "roleId": "1508330563432349727",
+        "emojiName": "staff_founder_galaxy",
+        "fallbackEmoji": "🪐"
+      },
+      {
+        "roleId": "1582055347131121877",
+        "emojiName": "staff_owner_galaxy",
+        "fallbackEmoji": "👑"
+      },
+      {
+        "roleId": "1582084275468247070",
+        "emojiName": "staff_coowner_galaxy",
+        "fallbackEmoji": "💎"
+      },
+      {
+        "roleId": "1582068578025480192",
+        "emojiName": "staff_admin_galaxy",
+        "fallbackEmoji": "⚙️"
+      },
+      {
+        "roleId": "1582085658565148692",
+        "emojiName": "staff_dev_galaxy",
+        "fallbackEmoji": "💻"
+      },
+      {
+        "roleId": "1582086506099507212",
+        "emojiName": "mod_shield_galaxy",
+        "fallbackEmoji": "🛡️"
+      },
+      {
+        "roleId": "1582087611768381581",
+        "emojiName": "staff_community_galaxy",
+        "fallbackEmoji": "📢"
+      },
+      {
+        "roleId": "1582088702782480397",
+        "emojiName": "staff_creative_galaxy",
+        "fallbackEmoji": "🎨"
+      }
+    ],
+    "lastSeenAt": {
+      "1419678064815771648": "2026-12-16T16:56:08.110Z",
+      "1562010226905976895": "2026-12-16T16:56:18.120Z",
+      "1296815621950148678": "2026-12-16T15:09:14.964Z"
+    },
+    "updatedAt": "2026-12-16T05:06:15.074Z",
+    "updatedBy": "1562010226905976895",
+    "panelChannelId": "1582077057947402250",
+    "panelMessageId": "1582621852960948305"
+  }
+}

@@ -1,0 +1,150 @@
+{
+  "1464556652450807822": {
+    "groups": {
+      "region": [
+        {
+          "roleId": "1582378328739029082",
+          "label": "Jabodetabek",
+          "description": "Jakarta, Bogor, Depok, Tangerang, Bekasi",
+          "emoji": "🏙️"
+        },
+        {
+          "roleId": "1582378331360464936",
+          "label": "Jawa Barat",
+          "description": "Bandung, Cirebon, Karawang, Sukabumi, dll.",
+          "emoji": "⛰️"
+        },
+        {
+          "roleId": "1582378333285654632",
+          "label": "Jawa Tengah & DIY",
+          "description": "Semarang, Yogyakarta, Solo, Purwokerto, dll.",
+          "emoji": "🏛️"
+        },
+        {
+          "roleId": "1582378335852306516",
+          "label": "Jawa Timur",
+          "description": "Surabaya, Malang, Sidoarjo, Kediri, dll.",
+          "emoji": "🌊"
+        },
+        {
+          "roleId": "1582378342286491658",
+          "label": "Sumatera",
+          "description": "Medan, Palembang, Batam, Padang, Lampung, dll.",
+          "emoji": "🌴"
+        },
+        {
+          "roleId": "1582378346174619702",
+          "label": "Kalimantan",
+          "description": "Balikpapan, Samarinda, Pontianak, Banjarmasin, dll.",
+          "emoji": "🌿"
+        },
+        {
+          "roleId": "1582378348074639390",
+          "label": "Sulawesi",
+          "description": "Makassar, Manado, Palu, Kendari, dll.",
+          "emoji": "⛵"
+        },
+        {
+          "roleId": "1582378349660078253",
+          "label": "Bali & Nusa Tenggara",
+          "description": "Denpasar, Lombok, Kupang, dll.",
+          "emoji": "🏝️"
+        },
+        {
+          "roleId": "1582378351677538335",
+          "label": "Maluku & Papua",
+          "description": "Ambon, Jayapura, Sorong, Merauke, dll.",
+          "emoji": "🌌"
+        },
+        {
+          "roleId": "1582378353388691467",
+          "label": "International",
+          "description": "Luar Negeri / Overseas",
+          "emoji": "🌍"
+        }
+      ],
+      "age": [
+        {
+          "roleId": "1582378355846549586",
+          "label": "Minor (-18)",
+          "description": "Di bawah 18 tahun",
+          "emoji": "🌱"
+        },
+        {
+          "roleId": "1582378358161801236",
+          "label": "Adult (18+)",
+          "description": "18 tahun ke atas",
+          "emoji": "✨"
+        }
+      ],
+      "active": [
+        {
+          "roleId": "1582378361877958728",
+          "label": "Daytime",
+          "description": "Aktif pagi hingga sore hari",
+          "emoji": "☀️"
+        },
+        {
+          "roleId": "1582378364591673384",
+          "label": "Midnight",
+          "description": "Aktif malam hingga dini hari",
+          "emoji": "🌙"
+        },
+        {
+          "roleId": "1582378366441365626",
+          "label": "Anytime 24/7",
+          "description": "Aktif fleksibel kapan saja",
+          "emoji": "🌌"
+        }
+      ],
+      "game": [
+        {
+          "roleId": "1582345867531259946",
+          "label": "✦ Valorant"
+        },
+        {
+          "roleId": "1582347740308963328",
+          "label": "✧  PUBG"
+        },
+        {
+          "roleId": "1582346508186030183",
+          "label": "✧ Mobile Legends"
+        },
+        {
+          "roleId": "1582346607758807122",
+          "label": "✧  Minecraft"
+        },
+        {
+          "roleId": "1582348244342546582",
+          "label": "✧  Genshin Impact"
+        },
+        {
+          "roleId": "1582348101493067826",
+          "label": "✧ Free Fire"
+        }
+      ],
+      "ping": [
+        {
+          "roleId": "1582358071907192832",
+          "label": "✦ Partnership Ping"
+        },
+        {
+          "roleId": "1582357395202646067",
+          "label": "◈ Chat Ping"
+        },
+        {
+          "roleId": "1582357295856099440",
+          "label": "✦ Event Ping"
+        },
+        {
+          "roleId": "1582357359903248495",
+          "label": "⋆ Voice Ping"
+        }
+      ]
+    },
+    "updatedBy": "1562010226905976895",
+    "updatedAt": "2026-12-16T04:28:38.891Z",
+    "panelChannelId": "1582066483520082043",
+    "panelMessageId": "1582378449220141138"
+  }
+}

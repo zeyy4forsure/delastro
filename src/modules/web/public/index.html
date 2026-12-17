@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Delastro Web Studio — Embed & Components V2 Builder</title>
+  <link rel="stylesheet" href="/assets/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-star">✦</span>
+      <div>
+        <div class="brand-title">Delastro Web Studio</div>
+        <div class="brand-sub" id="bot-status">Menghubungkan ke bot...</div>
+      </div>
+    </div>
+
+    <div class="topbar-actions">
+      <button class="btn btn-ghost" id="btn-templates" type="button">📁 Templates</button>
+      <button class="btn btn-ghost" id="btn-json" type="button">{ } Import / Export JSON</button>
+      <button class="btn btn-ghost" id="btn-load-msg" type="button">✏️ Load Pesan</button>
+      <button class="btn btn-primary" id="btn-send" type="button">🚀 Kirim ke Discord</button>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <!-- LEFT: EDITOR -->
+    <section class="editor-pane">
+      <!-- Target Channel & Delivery Options -->
+      <div class="card">
+        <div class="card-head">
+          <h3>🎯 Target Pengiriman</h3>
+          <button class="btn btn-xs btn-ghost" id="btn-refresh-meta" type="button">↻ Refresh Server</button>
+        </div>
+
+        <div class="grid-2">
+          <label class="field">
+            <span>Server</span>
+            <select id="guild-select"></select>
+          </label>
+          <label class="field">
+            <span>Channel / Thread / Forum</span>
+            <select id="channel-select"></select>
+          </label>
+        </div>
+
+        <!-- Forum Options (auto-shown when Forum channel is selected) -->
+        <div id="forum-box" class="sub-box hidden">
+          <div class="sub-box-title">💬 Pengaturan Forum Post</div>
+          <label class="field">
+            <span>Judul Post / Thread <strong class="req">*</strong></span>
+            <input type="text" id="forum-title" maxlength="100" placeholder="Contoh: Pengumuman Event Bulanan Delastro" />
+          </label>
+          <div class="field">
+            <span>Forum Tags (maks. 5)</span>
+            <div id="forum-tags" class="tag-picker"></div>
+          </div>
+        </div>
+
+        <!-- Edit Mode Indicator -->
+        <div id="edit-banner" class="edit-banner hidden">
+          <div>
+            <strong>Mode Edit Pesan:</strong> <code id="edit-msg-id"></code>
+          </div>
+          <button class="btn btn-xs btn-ghost" id="btn-cancel-edit" type="button">Batal Edit</button>
+        </div>
+
+        <div class="toggles-row">
+          <label class="toggle"><input type="checkbox" id="opt-allow-roles" checked /> Izinkan Ping Role</label>
+          <label class="toggle"><input type="checkbox" id="opt-allow-everyone" /> Izinkan @everyone</label>
+          <label class="toggle"><input type="checkbox" id="opt-pin" /> Auto-Pin Pesan</label>
+        </div>
+      </div>
+
+      <!-- Mode Switcher & Sticky Formatting Toolbar -->
+      <div class="sticky-tools">
+        <div class="mode-tabs">
+          <button class="tab active" data-mode="classic" type="button">Classic Embed</button>
+          <button class="tab" data-mode="v2" type="button">Components V2 Card</button>
+        </div>
+
+        <div class="toolbar" id="format-toolbar">
+          <button type="button" data-fmt="bold" title="Bold"><b>B</b></button>
+          <button type="button" data-fmt="italic" title="Italic"><i>I</i></button>
+          <button type="button" data-fmt="underline" title="Underline"><u>U</u></button>
+          <button type="button" data-fmt="strike" title="Strikethrough"><s>S</s></button>
+          <button type="button" data-fmt="code" title="Inline Code">&lt;/&gt;</button>
+          <button type="button" data-fmt="codeblock" title="Code Block">{ }</button>
+          <button type="button" data-fmt="quote" title="Quote">❝</button>
+          <button type="button" data-fmt="spoiler" title="Spoiler">||</button>
+          <button type="button" data-fmt="h1" title="Heading 1">H1</button>
+          <button type="button" data-fmt="h2" title="Heading 2">H2</button>
+          <button type="button" data-fmt="h3" title="Heading 3">H3</button>
+          <button type="button" data-fmt="subtext" title="Subtext">-#</button>
+          <button type="button" data-fmt="link" title="Masked Link">🔗</button>
+          <span class="tb-sep"></span>
+          <button type="button" id="btn-pick-role" class="tb-accent">@ Role</button>
+          <button type="button" id="btn-pick-channel" class="tb-accent"># Channel</button>
+          <button type="button" id="btn-pick-emoji" class="tb-accent">✦ Emoji</button>
+          <button type="button" id="btn-pick-time" class="tb-accent">🕒 Waktu</button>
+        </div>
+
+        <!-- Inline Popover Picker -->
+        <div id="picker-popover" class="popover hidden">
+          <div class="popover-head">
+            <input type="text" id="picker-search" placeholder="Cari..." />
+            <button type="button" class="btn btn-xs btn-ghost" id="btn-close-picker">✕</button>
+          </div>
+          <div id="picker-list" class="popover-list"></div>
+        </div>
+      </div>
+
+      <!-- Uploaded Attachments Bar -->
+      <div id="attachments-card" class="card hidden">
+        <div class="card-head">
+          <h3>📎 File Lampiran Lokal (<span id="att-count">0</span>)</h3>
+          <button class="btn btn-xs btn-ghost" id="btn-clear-atts" type="button">Hapus Semua</button>
+        </div>
+        <div id="attachments-list" class="att-list"></div>
+      </div>
+
+      <!-- CLASSIC MODE EDITOR -->
+      <div id="classic-editor">
+        <div class="card">
+          <div class="card-head">
+            <h3>💬 Pesan Utama (Content)</h3>
+            <span class="hint">Bisa buat ping @Role di atas embed</span>
+          </div>
+          <textarea id="classic-content" rows="3" placeholder="Tulis pesan di atas embed (opsional)..."></textarea>
+        </div>
+
+        <div id="embeds-list"></div>
+
+        <div class="row-actions">
+          <button class="btn btn-secondary" id="btn-add-embed" type="button">+ Tambah Embed</button>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h3>🔗 Tombol Link (Action Row)</h3>
+            <button class="btn btn-xs btn-secondary" id="btn-add-classic-btn" type="button">+ Tambah Tombol</button>
+          </div>
+          <div id="classic-buttons-list" class="stack-sm"></div>
+        </div>
+      </div>
+
+      <!-- COMPONENTS V2 MODE EDITOR -->
+      <div id="v2-editor" class="hidden">
+        <div class="card">
+          <div class="card-head">
+            <h3>🌌 Pengaturan Container Components V2</h3>
+          </div>
+
+          <label class="field">
+            <span>Teks di Atas Container (opsional, cocok untuk ping @Role)</span>
+            <textarea id="v2-header" rows="2" placeholder="Contoh: <@&ROLE_ID> Pengumuman baru!"></textarea>
+          </label>
+
+          <div class="grid-2">
+            <label class="toggle"><input type="checkbox" id="v2-use-container" checked /> Bungkus dalam Container</label>
+            <div class="color-row">
+              <span>Warna Accent:</span>
+              <input type="color" id="v2-accent-color" value="#8fa3ff" />
+              <div class="swatches" data-target="v2-accent"></div>
+            </div>
+          </div>
+        </div>
+
+        <div id="v2-blocks-list"></div>
+
+        <div class="add-block-bar">
+          <button class="btn btn-secondary btn-sm" data-add-block="text" type="button">+ Teks</button>
+          <button class="btn btn-secondary btn-sm" data-add-block="media" type="button">+ Banner / Galeri</button>
+          <button class="btn btn-secondary btn-sm" data-add-block="section" type="button">+ Section + Thumbnail</button>
+          <button class="btn btn-secondary btn-sm" data-add-block="separator" type="button">+ Divider</button>
+          <button class="btn btn-secondary btn-sm" data-add-block="buttons" type="button">+ Tombol Link</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- RIGHT: LIVE DISCORD PREVIEW -->
+    <aside class="preview-pane">
+      <div class="preview-header">
+        <span>👁️ Live Preview — Discord Dark Mode</span>
+        <span class="preview-badge" id="preview-mode-badge">Classic Embed</span>
+      </div>
+      <div class="discord-canvas">
+        <div class="dc-message">
+          <img id="preview-avatar" class="dc-avatar" alt="Bot Avatar" />
+          <div class="dc-body">
+            <div class="dc-author-row">
+              <span class="dc-username" id="preview-bot-name">Delastro Assistant</span>
+              <span class="dc-app-tag">APP</span>
+              <span class="dc-time" id="preview-time">Hari ini</span>
+            </div>
+            <div id="preview-forum-chip" class="dc-forum-chip hidden"></div>
+            <div id="preview-output"></div>
+          </div>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <!-- MODAL: IMPORT / EXPORT JSON -->
+  <div id="modal-json" class="modal hidden">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3>{ } Import / Export JSON (Kompatibel Discohook)</h3>
+        <button class="btn btn-xs btn-ghost" data-close-modal type="button">✕</button>
+      </div>
+      <p class="hint">Paste JSON dari Discohook (`content`, `embeds`, `components`) atau JSON Delastro Studio, atau upload file `.json`.</p>
+      <textarea id="json-textarea" rows="14" class="mono"></textarea>
+      <div class="modal-actions">
+        <label class="btn btn-ghost btn-sm">
+          📂 Upload .json
+          <input type="file" id="json-file-input" accept=".json,application/json" hidden />
+        </label>
+        <button class="btn btn-ghost btn-sm" id="btn-copy-json" type="button">📋 Copy JSON</button>
+        <button class="btn btn-ghost btn-sm" id="btn-download-json" type="button">⬇️ Download</button>
+        <button class="btn btn-primary btn-sm" id="btn-apply-json" type="button">✅ Terapkan ke Editor</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: TEMPLATES -->
+  <div id="modal-templates" class="modal hidden">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3>📁 Template / Draft Tersimpan</h3>
+        <button class="btn btn-xs btn-ghost" data-close-modal type="button">✕</button>
+      </div>
+      <div class="inline-form">
+        <input type="text" id="template-name-input" placeholder="Nama template (misal: Rules Delastro)" maxlength="60" />
+        <button class="btn btn-primary btn-sm" id="btn-save-template" type="button">💾 Simpan</button>
+      </div>
+      <div id="templates-list" class="templates-list"></div>
+    </div>
+  </div>
+
+  <!-- MODAL: LOAD EXISTING MESSAGE -->
+  <div id="modal-load-msg" class="modal hidden">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3>✏️ Load Pesan Lama untuk Diedit</h3>
+        <button class="btn btn-xs btn-ghost" data-close-modal type="button">✕</button>
+      </div>
+      <label class="field">
+        <span>Paste Link Pesan Discord (Klik kanan pesan → Copy Message Link)</span>
+        <input type="text" id="load-msg-link" placeholder="https://discord.com/channels/..." />
+      </label>
+      <p class="hint">Atau kosongkan link di atas dan isi Message ID untuk mengambil dari channel yang sedang dipilih:</p>
+      <label class="field">
+        <span>Message ID (opsional)</span>
+        <input type="text" id="load-msg-id" placeholder="1234567890123456789" />
+      </label>
+      <div class="modal-actions">
+        <button class="btn btn-primary btn-sm" id="btn-fetch-msg" type="button">📥 Muat ke Editor</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: TIMESTAMP GENERATOR -->
+  <div id="modal-time" class="modal hidden">
+    <div class="modal-card modal-sm">
+      <div class="modal-head">
+        <h3>🕒 Discord Timestamp Generator</h3>
+        <button class="btn btn-xs btn-ghost" data-close-modal type="button">✕</button>
+      </div>
+      <label class="field">
+        <span>Tanggal & Jam</span>
+        <input type="datetime-local" id="ts-datetime" />
+      </label>
+      <label class="field">
+        <span>Format Tampilan</span>
+        <select id="ts-style">
+          <option value="R">Relative (misal: in 2 hours / 3 days ago)</option>
+          <option value="F">Full Date & Time (Senin, 15 Des 2026 20:00)</option>
+          <option value="f">Short Date & Time (15 Des 2026 20:00)</option>
+          <option value="D">Long Date (15 Desember 2026)</option>
+          <option value="t">Short Time (20:00)</option>
+        </select>
+      </label>
+      <div class="modal-actions">
+        <button class="btn btn-primary btn-sm" id="btn-insert-ts" type="button">➕ Sisipkan Timestamp</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="/assets/app.js"></script>
+</body>
+</html>

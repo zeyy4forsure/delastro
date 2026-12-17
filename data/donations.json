@@ -1,0 +1,17 @@
+{
+  "1464556652450807822": {
+    "config": {
+      "autoThread": true,
+      "tiers": [],
+      "updatedAt": "2026-12-16T17:50:36.650Z",
+      "updatedBy": "1562010226905976895",
+      "announceChannelId": "1582063580377776238",
+      "saweriaUrl": "https://saweria.co/astrodrl",
+      "infoChannelId": "1582794538282385478",
+      "pingRoleId": "1582240749980745790"
+    },
+    "processedIds": [],
+    "donors": {},
+    "history": []
+  }
+}

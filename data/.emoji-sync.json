@@ -1,0 +1,289 @@
+{
+  "rules_galaxy": {
+    "id": "1582287202539409408",
+    "name": "rules_galaxy",
+    "animated": true,
+    "hash": "be8b281c335a2a58ba8156be39a64431b7687c21757ac9a7476cdad73af7b106",
+    "syncedAt": "2026-12-15T06:44:26.803Z"
+  },
+  "roles_galaxy": {
+    "id": "1582294234898104412",
+    "name": "roles_galaxy",
+    "animated": true,
+    "hash": "2bdfc047839354b3d765d014fbb16a94ff9b387558cb143ef1c838e23bd4e34d",
+    "syncedAt": "2026-12-15T07:12:23.619Z"
+  },
+  "status_join": {
+    "id": "1582295262288941158",
+    "name": "status_join",
+    "animated": true,
+    "hash": "667e092bf259acf1876e8ea65985144710c4671f3c092abb1dc81ef9fcf01fd8",
+    "syncedAt": "2026-12-15T07:16:28.340Z"
+  },
+  "status_leave": {
+    "id": "1582295264327110688",
+    "name": "status_leave",
+    "animated": true,
+    "hash": "0e3ede914397ebd0a819e737661408fbbeb6b60e9dcdf4d23786677a77db0e81",
+    "syncedAt": "2026-12-15T07:16:28.878Z"
+  },
+  "info_calendar_galaxy": {
+    "id": "1582302038480392214",
+    "name": "info_calendar_galaxy",
+    "animated": true,
+    "hash": "e630cccc7ae5ee180104918b5ecb2db2cf5a3d0776f2c60ec0bb3d2170024e68",
+    "syncedAt": "2026-12-15T07:43:23.921Z"
+  },
+  "info_clock_galaxy": {
+    "id": "1582302045296263268",
+    "name": "info_clock_galaxy",
+    "animated": true,
+    "hash": "b0f72c3a9f4007a5ed21b64412cbc513641cfc6de0977635896faa685610f687",
+    "syncedAt": "2026-12-15T07:43:25.516Z"
+  },
+  "info_members_galaxy": {
+    "id": "1582302049029328987",
+    "name": "info_members_galaxy",
+    "animated": true,
+    "hash": "daedd556a88d333dcccc1a23214ce99a038d29a0ce8fde0d0ce80a09417f4037",
+    "syncedAt": "2026-12-15T07:43:26.409Z"
+  },
+  "info_user_galaxy": {
+    "id": "1582302052007018556",
+    "name": "info_user_galaxy",
+    "animated": true,
+    "hash": "3ab2a58fd57bd7b1232d70b5d3348a583787848607ed2828f1410ca27f24314f",
+    "syncedAt": "2026-12-15T07:43:27.294Z"
+  },
+  "general_welcome_1": {
+    "id": "1582303849790701638",
+    "name": "general_welcome_1",
+    "animated": false,
+    "hash": "f91a87caa9fc2820ce513a0994a42ed734e2d08bc32536bd20a374de116dd02d",
+    "syncedAt": "2026-12-15T07:50:35.736Z"
+  },
+  "general_welcome_2": {
+    "id": "1582303851581673576",
+    "name": "general_welcome_2",
+    "animated": false,
+    "hash": "9c75956493aa5545fda3ecf3a2a486fa487a0c6ff1225c977d144422e73b4765",
+    "syncedAt": "2026-12-15T07:50:36.289Z"
+  },
+  "ticket_ask_galaxy": {
+    "id": "1582371084676763650",
+    "name": "ticket_ask_galaxy",
+    "animated": true,
+    "hash": "57b75274508293301045a8f2cea413665b1fa1d32235ab820d17e1f6a286383f",
+    "syncedAt": "2026-12-15T12:17:45.896Z"
+  },
+  "ticket_donasi_galaxy": {
+    "id": "1582371088229339220",
+    "name": "ticket_donasi_galaxy",
+    "animated": true,
+    "hash": "5948f14efaf4ec2b0d8992b9dcee858ac025b99d89c0350a83ab33560d9a2b68",
+    "syncedAt": "2026-12-15T12:17:46.711Z"
+  },
+  "ticket_partner_galaxy": {
+    "id": "1582371091773394984",
+    "name": "ticket_partner_galaxy",
+    "animated": true,
+    "hash": "e89d26357e2beb17bbc2fd4a4d86026db458bced16bac0ffa4df8a7a65b72cae",
+    "syncedAt": "2026-12-15T12:17:47.500Z"
+  },
+  "ticket_report_galaxy": {
+    "id": "1582371094848086088",
+    "name": "ticket_report_galaxy",
+    "animated": true,
+    "hash": "bffaee0058862f487e773f65db22c2bd1133f44722df89002c65e4abbf071b25",
+    "syncedAt": "2026-12-15T12:17:48.464Z"
+  },
+  "ticket_support_galaxy": {
+    "id": "1582371098509709452",
+    "name": "ticket_support_galaxy",
+    "animated": true,
+    "hash": "c977ff93f899abc8543bc47997a6a85464e8122039851cc0596dac961db481ba",
+    "syncedAt": "2026-12-15T12:17:49.118Z"
+  },
+  "role_active_galaxy": {
+    "id": "1582377503048077484",
+    "name": "role_active_galaxy",
+    "animated": true,
+    "hash": "11dc36143368e05d0be9f6d6a7aae22bd8431fb1bef8404ed6fab78762350660",
+    "syncedAt": "2026-12-15T12:43:16.087Z"
+  },
+  "role_age_galaxy": {
+    "id": "1582377506550325390",
+    "name": "role_age_galaxy",
+    "animated": true,
+    "hash": "fdf0a99e7efeecdc0f0b77429bcdb2b125dcb5faca0a7d5e410fc049301026e1",
+    "syncedAt": "2026-12-15T12:43:16.917Z"
+  },
+  "role_game_galaxy": {
+    "id": "1582377509008445460",
+    "name": "role_game_galaxy",
+    "animated": true,
+    "hash": "ff78b5841b4e2741790078668d5c7375b5fa4f8df7c2212ad296ab781d592052",
+    "syncedAt": "2026-12-15T12:43:17.459Z"
+  },
+  "role_ping_galaxy": {
+    "id": "1582377511818362934",
+    "name": "role_ping_galaxy",
+    "animated": true,
+    "hash": "81d31d406d18b62615cac4ad812433fb150bd917b9cba52ed2aeeca48b23b7da",
+    "syncedAt": "2026-12-15T12:43:18.173Z"
+  },
+  "role_region_galaxy": {
+    "id": "1582377515211554819",
+    "name": "role_region_galaxy",
+    "animated": true,
+    "hash": "1ea32892e4cf8d94e60cd210a05fad91be93f8236a965be966212e62976057e4",
+    "syncedAt": "2026-12-15T12:43:19.008Z"
+  },
+  "ticket_verif_girls_galaxy": {
+    "id": "1582400466267148430",
+    "name": "ticket_verif_girls_galaxy",
+    "animated": true,
+    "hash": "d6fa889e9cd1fc7a7d58117498c7929bb00f663c508fb6db54629608a3c186ca",
+    "syncedAt": "2026-12-15T14:14:30.882Z"
+  },
+  "booster_galaxy": {
+    "id": "1582539676953346129",
+    "name": "booster_galaxy",
+    "animated": true,
+    "hash": "0a0c8364e7ce919fea76a76d025030eb85284ea93e9db0ee29d792241ac13c27",
+    "syncedAt": "2026-12-15T23:27:40.237Z"
+  },
+  "recruit_galaxy": {
+    "id": "1582545801438167161",
+    "name": "recruit_galaxy",
+    "animated": true,
+    "hash": "8f34827f9bd8738fd0b7aa79bf6601fb95172177d304c71e13e5b5a5163972b7",
+    "syncedAt": "2026-12-15T23:52:00.469Z"
+  },
+  "mod_ban_galaxy": {
+    "id": "1582611204575334470",
+    "name": "mod_ban_galaxy",
+    "animated": true,
+    "hash": "ba392fbd55d1c956071063a7d971a6e32897b90d4945b992bff4cc9381ca1a14",
+    "syncedAt": "2026-12-16T04:11:54.909Z"
+  },
+  "mod_clear_galaxy": {
+    "id": "1582611209243463861",
+    "name": "mod_clear_galaxy",
+    "animated": true,
+    "hash": "ec3955721da1ef26148cafaf76a797787c2f8eb2eb8cc383bf7274622e858f37",
+    "syncedAt": "2026-12-16T04:11:56.002Z"
+  },
+  "mod_kick_galaxy": {
+    "id": "1582611212917670069",
+    "name": "mod_kick_galaxy",
+    "animated": true,
+    "hash": "08ae042cff4b6d111bf27e584bde1ba7f8b23918a25a5e3aa91be26eea9828e2",
+    "syncedAt": "2026-12-16T04:11:56.915Z"
+  },
+  "mod_shield_galaxy": {
+    "id": "1582611215538982932",
+    "name": "mod_shield_galaxy",
+    "animated": true,
+    "hash": "f71a005130ec8cd68922d8fa09616e0bc2f73d55a27fd2150a6e4a1990ae8e99",
+    "syncedAt": "2026-12-16T04:11:57.869Z"
+  },
+  "mod_timeout_galaxy": {
+    "id": "1582611220773470288",
+    "name": "mod_timeout_galaxy",
+    "animated": true,
+    "hash": "7297a218d17262582971ef3082389565486c37cf84552d105064d6ac1fedab1f",
+    "syncedAt": "2026-12-16T04:11:58.782Z"
+  },
+  "mod_warn_galaxy": {
+    "id": "1582611223361622138",
+    "name": "mod_warn_galaxy",
+    "animated": true,
+    "hash": "79aab1c593b0783fb0a44706eef02fb8c674c839dd70c832922b88827e92d487",
+    "syncedAt": "2026-12-16T04:11:59.424Z"
+  },
+  "staff_admin_galaxy": {
+    "id": "1582616439356006410",
+    "name": "staff_admin_galaxy",
+    "animated": true,
+    "hash": "a4deee3aabf42d5fd5bda30fa33c5a0d1bc5c46b7460ac3683a12cfb5ea8f50e",
+    "syncedAt": "2026-12-16T04:32:42.948Z"
+  },
+  "staff_community_galaxy": {
+    "id": "1582616441801408652",
+    "name": "staff_community_galaxy",
+    "animated": true,
+    "hash": "47c0157737266d876810b83c51b169e732eca2aa035486e4685cdc5a008afa38",
+    "syncedAt": "2026-12-16T04:32:43.554Z"
+  },
+  "staff_coowner_galaxy": {
+    "id": "1582616445299462214",
+    "name": "staff_coowner_galaxy",
+    "animated": true,
+    "hash": "bd38dcf23c72d969ccfe95f58a867f4e72eddd11788d93561e7d4a3bbb13f3fd",
+    "syncedAt": "2026-12-16T04:32:44.355Z"
+  },
+  "staff_creative_galaxy": {
+    "id": "1582616449652883536",
+    "name": "staff_creative_galaxy",
+    "animated": true,
+    "hash": "ac433835694bb8eadb88173702de66bcf594a2a6c7ade2432b232796788369dc",
+    "syncedAt": "2026-12-16T04:32:45.435Z"
+  },
+  "staff_owner_galaxy": {
+    "id": "1582616452677247097",
+    "name": "staff_owner_galaxy",
+    "animated": true,
+    "hash": "2bd029ee5ac463586455beb54a3aa236fe96978529cc940e728c2289403b2d02",
+    "syncedAt": "2026-12-16T04:32:46.138Z"
+  },
+  "staff_dev_galaxy": {
+    "id": "1582618403254960172",
+    "name": "staff_dev_galaxy",
+    "animated": true,
+    "hash": "ff55381051d108a1a36efc93a408201b2e3bb3d6208bf5e25c378fa1ff0361c7",
+    "syncedAt": "2026-12-16T04:40:31.255Z"
+  },
+  "staff_founder_galaxy": {
+    "id": "1582623893854752819",
+    "name": "staff_founder_galaxy",
+    "animated": true,
+    "hash": "f898f0096e977b54bbc4356dbd93fcc075ae5fdfe3872f449ef80838d54ac49e",
+    "syncedAt": "2026-12-16T05:02:20.254Z"
+  },
+  "booster_delete_galaxy": {
+    "id": "1582753501568565280",
+    "name": "booster_delete_galaxy",
+    "animated": true,
+    "hash": "7ff913b7ee4d7987e3006912ad6b2a0c562173b2f30137702d6cde910178f579",
+    "syncedAt": "2026-12-16T13:37:21.152Z"
+  },
+  "booster_icon_galaxy": {
+    "id": "1582753505435984012",
+    "name": "booster_icon_galaxy",
+    "animated": true,
+    "hash": "17d8499793ba32712079a2150bf372fee2f9b01dfe3be29fe86ad4c0a9daa19d",
+    "syncedAt": "2026-12-16T13:37:22.050Z"
+  },
+  "booster_share_galaxy": {
+    "id": "1582753508992622695",
+    "name": "booster_share_galaxy",
+    "animated": true,
+    "hash": "3fb464e9662a1306a84cbb5c740f94b3925b0a8d0d421194955fcc974e985412",
+    "syncedAt": "2026-12-16T13:37:22.904Z"
+  },
+  "booster_status_galaxy": {
+    "id": "1582753512247402538",
+    "name": "booster_status_galaxy",
+    "animated": true,
+    "hash": "fc0e4a1757028f5008d9093131a8c925993b944bee15fa19bf522a37f91dff4b",
+    "syncedAt": "2026-12-16T13:37:24.008Z"
+  },
+  "guide_galaxy": {
+    "id": "1582795697349206226",
+    "name": "guide_galaxy",
+    "animated": true,
+    "hash": "c9250fcc6c9ce6b03d2d6fa3ddcb4120d6b8e29f9849074d97eb7c78dc23caf3",
+    "syncedAt": "2026-12-16T16:25:01.323Z"
+  }
+}

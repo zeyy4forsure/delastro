@@ -1,0 +1,33 @@
+{
+  "1464556652450807822": {
+    "isOpen": false,
+    "divisions": [
+      {
+        "id": "moderator",
+        "name": "Moderator",
+        "description": "Memantau obrolan agar aman, menindak pelanggar, menangani laporan secara objektif, dan mencatat tind",
+        "open": true
+      },
+      {
+        "id": "publisher",
+        "name": "Publisher",
+        "description": "Promosi invite server, menyapa member baru, meramaikan obrolan, serta menulis pengumuman resmi.",
+        "open": true
+      },
+      {
+        "id": "creative",
+        "name": "Creative",
+        "description": "Merancang konsep konten, memproduksi serta mengedit foto/video, dan mendesain poster acara server.",
+        "open": true
+      }
+    ],
+    "applications": {},
+    "appCounter": 0,
+    "reviewChannelId": "1582383847708958730",
+    "reviewerRoleId": "1582055347131121877",
+    "updatedBy": "1562010226905976895",
+    "updatedAt": "2026-12-16T00:13:56.329Z",
+    "panelChannelId": "1582074324955701359",
+    "panelMessageId": "1582550449913995448"
+  }
+}

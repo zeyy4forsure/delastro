@@ -1,0 +1,13 @@
+{
+  "1464556652450807822": {
+    "roles": {},
+    "config": {
+      "announceChannelId": "1582062130805612554",
+      "extraAllowedRoleIds": [],
+      "autoCleanup": true,
+      "updatedBy": "1562010226905976895",
+      "updatedAt": "2026-12-16T13:41:52.117Z",
+      "panelChannelId": "1582752395052581105"
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "1464556652450807822": {
+    "log": {
+      "forumThreadIds": {
+        "automod": "1582644444186804396",
+        "messages": "1582644532862910475",
+        "voice": "1582644560146735235",
+        "server": "1582644562046881913",
+        "members": "1582658731513094174"
+      },
+      "categories": {
+        "messages": true,
+        "voice": true,
+        "members": true,
+        "server": true,
+        "automod": true
+      },
+      "targetChannelId": "1582642543223513192"
+    },
+    "automod": {
+      "enabled": true,
+      "antiInvite": true,
+      "antiSpam": true,
+      "antiMentionSpam": true,
+      "antiPhishing": true,
+      "antiCaps": false,
+      "bypassRoleIds": [],
+      "bypassChannelIds": []
+    },
+    "updatedAt": "2026-12-16T06:25:42.067Z",
+    "updatedBy": "1562010226905976895"
+  }
+}

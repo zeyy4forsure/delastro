@@ -1,0 +1,110 @@
+{
+  "role": {
+    "name": "role",
+    "savedAt": "2026-12-16T04:42:14.174Z",
+    "document": {
+      "mode": "v2",
+      "classic": {
+        "content": "",
+        "embeds": [],
+        "buttons": []
+      },
+      "v2": {
+        "headerText": "",
+        "useContainer": true,
+        "accentColor": "#a855f7",
+        "blocks": [
+          {
+            "type": "text",
+            "content": "-# ✦ DELASTRO'S • STAFF HIERARCHY & ROLES\n# <a:recruit_galaxy:1582545801438167161> Struktur & Tugas Staf DELASTRO'S\n> Kenali jajaran staf yang menjaga keamanan, kenyamanan, dan perkembangan komunitas **DELASTRO'S**."
+          },
+          {
+            "type": "separator",
+            "divider": true,
+            "spacing": "small"
+          },
+          {
+            "type": "text",
+            "content": "### <a:staff_owner_galaxy:1582616452677247097> <@&1582055347131121877>\n✦ Pemegang akun pemilik sah di **DELASTRO'S** *(mahkota emas)*, pengambil keputusan tertinggi, serta pengelola dana & aset server.\n\n### <a:staff_coowner_galaxy:1582616445299462214> <@&1582084275468247070>\n`01` **Menggantikan Owner** — Memimpin dan mengambil keputusan saat Owner sedang offline atau berhalangan.\n`02` **Partner Keputusan** — Membantu Owner merancang aturan besar, arah server, dan pemilihan staf inti.\n`03` **Mengawasi Staf** — Memastikan Administrator, Moderator, dan divisi lain bekerja sesuai visi server.\n`04` **Menangani Konflik Besar** — Menyelesaikan masalah internal staf atau pelanggaran berat di luar wewenang Admin."
+          },
+          {
+            "type": "separator",
+            "divider": true,
+            "spacing": "small"
+          },
+          {
+            "type": "text",
+            "content": "### <a:staff_admin_galaxy:1582616439356006410> <@&1582068578025480192>\n`01` **Mengatur Sistem Server** — Membuat, mengedit, dan menghapus channel, role, serta izin akses (*permissions*).\n`02` **Mengelola Bot** — Memasang dan mengatur konfigurasi bot server bersama tim Developer.\n`03` **Memimpin Tim Operasional** — Mengawasi, mengevaluasi, dan membimbing kinerja Moderator serta Helper.\n`04` **Menangani Pelanggaran Berat** — Mengambil tindakan tegas (*ban* permanen) untuk kasus yang tidak dapat ditangani Moderator.\n\n### <a:mod_shield_galaxy:1582611215538982932> <@&1582086506099507212>\n`01` **Memantau Obrolan** — Mengawasi *text* dan *voice channel* agar diskusi tetap aman & sesuai aturan.\n`02` **Menindak Pelanggar** — Memberi *warn*, *timeout/mute*, *kick*, hingga *ban* sesuai tingkat pelanggaran.\n`03` **Menangani Laporan & Tiket** — Merespons laporan member, *spam*, *raid*, atau konflik secara adil dan objektif.\n`04` **Mencatat Tindakan** — Mengisi *mod log* dan alasan hukuman agar setiap keputusan tetap transparan."
+          },
+          {
+            "type": "separator",
+            "divider": true,
+            "spacing": "small"
+          },
+          {
+            "type": "text",
+            "content": "### <a:staff_community_galaxy:1582616441801408652><@&1582087611768381581>\n`01` **Promosi & Invite** — Menyebarkan *invite link* server melalui media sosial, grup, atau komunitas lain.\n`02` **Menyambut Member Baru** — Menyapa member baru dan mengarahkan mereka agar cepat betah.\n`03` **Meramaikan Suasana** — Memancing obrolan awal agar *chat* selalu hidup dan hangat.\n`04` **Membuat Pengumuman** — Menulis dan merapikan info resmi server (jadwal acara, pembaruan, & info penting).\n\n### <a:staff_creative_galaxy:1582616449652883536> <@&1582088702782480397>\n`01` **Konsep & Ide Konten** — Merancang ide konten menarik untuk menjaga interaksi di dalam maupun luar server.\n`02` **Produksi & Editing** — Mengeksekusi pembuatan konten, termasuk proses *editing* foto maupun video.\n`03` **Desain Poster** — Mendesain poster acara (*mabar*, *nobar*, turnamen, *giveaway*) serta poster hari-hari besar.\n\n-# <:general_welcome_1:1582303849790701638> Hormati seluruh jajaran staf DELASTRO'S • Hubungi tiket resmi jika membutuhkan bantuan."
+          },
+          {
+            "type": "text",
+            "content": "<@&1582085658565148692>\n`01` **Mengatur & Membuat Bot** — Memasang bot publik, mengatur *slash commands*, atau membangun custom bot server.\n`02` **Membangun Sistem Otomatis** — Mengatur *webhook*, sistem tiket, *auto-role*, log aktivitas, dan integrasi eksternal.\n`03` **Memperbaiki Bug & Error** — Menangani bot offline, command gagal jalan, atau konflik izin (*permissions*) sistem.\n`04` **Menjaga Kestabilan Teknis** — Memastikan seluruh fitur otomatis berjalan lancar dan aman bagi server.\""
+          }
+        ]
+      }
+    }
+  },
+  "role baru": {
+    "name": "role baru",
+    "savedAt": "2026-12-16T04:45:25.868Z",
+    "document": {
+      "mode": "v2",
+      "classic": {
+        "content": "",
+        "embeds": [],
+        "buttons": []
+      },
+      "v2": {
+        "headerText": "",
+        "useContainer": true,
+        "accentColor": "#a855f7",
+        "blocks": [
+          {
+            "type": "text",
+            "content": "-# ✦ DELASTRO'S • STAFF HIERARCHY & ROLES\n# <a:recruit_galaxy:1582545801438167161> Struktur & Tugas Staf DELASTRO'S\n> Kenali jajaran staf yang menjaga keamanan, kenyamanan, dan perkembangan komunitas **DELASTRO'S**."
+          },
+          {
+            "type": "separator",
+            "divider": true,
+            "spacing": "small"
+          },
+          {
+            "type": "text",
+            "content": "### <a:staff_owner_galaxy:1582616452677247097> <@&1582055347131121877>\n✦ Pemegang akun pemilik sah di **DELASTRO'S** *(mahkota emas)*, pengambil keputusan tertinggi, serta pengelola dana & aset server.\n\n### <a:staff_coowner_galaxy:1582616445299462214> <@&1582084275468247070>\n`01` **Menggantikan Owner** — Memimpin dan mengambil keputusan saat Owner sedang offline atau berhalangan.\n`02` **Partner Keputusan** — Membantu Owner merancang aturan besar, arah server, dan pemilihan staf inti.\n`03` **Mengawasi Staf** — Memastikan Administrator, Moderator, dan divisi lain bekerja sesuai visi server.\n`04` **Menangani Konflik Besar** — Menyelesaikan masalah internal staf atau pelanggaran berat di luar wewenang Admin."
+          },
+          {
+            "type": "separator",
+            "divider": true,
+            "spacing": "small"
+          },
+          {
+            "type": "text",
+            "content": "### <a:staff_admin_galaxy:1582616439356006410> <@&1582068578025480192>\n`01` **Mengatur Sistem Server** — Membuat, mengedit, dan menghapus channel, role, serta izin akses (*permissions*).\n`02` **Mengelola Bot** — Memasang dan mengatur konfigurasi bot server bersama tim Developer.\n`03` **Memimpin Tim Operasional** — Mengawasi, mengevaluasi, dan membimbing kinerja Moderator serta Helper.\n`04` **Menangani Pelanggaran Berat** — Mengambil tindakan tegas (*ban* permanen) untuk kasus yang tidak dapat ditangani Moderator.\n\n"
+          },
+          {
+            "type": "text",
+            "content": "<a:staff_dev_galaxy:1582618403254960172><@&1582085658565148692>\n`01` **Mengatur & Membuat Bot** — Memasang bot publik, mengatur *slash commands*, atau membangun custom bot server.\n`02` **Membangun Sistem Otomatis** — Mengatur *webhook*, sistem tiket, *auto-role*, log aktivitas, dan integrasi eksternal.\n`03` **Memperbaiki Bug & Error** — Menangani bot offline, command gagal jalan, atau konflik izin (*permissions*) sistem.\n`04` **Menjaga Kestabilan Teknis** — Memastikan seluruh fitur otomatis berjalan lancar dan aman bagi server.\"\n\n### <a:mod_shield_galaxy:1582611215538982932> <@&1582086506099507212>\n`01` **Memantau Obrolan** — Mengawasi *text* dan *voice channel* agar diskusi tetap aman & sesuai aturan.\n`02` **Menindak Pelanggar** — Memberi *warn*, *timeout/mute*, *kick*, hingga *ban* sesuai tingkat pelanggaran.\n`03` **Menangani Laporan & Tiket** — Merespons laporan member, *spam*, *raid*, atau konflik secara adil dan objektif.\n`04` **Mencatat Tindakan** — Mengisi *mod log* dan alasan hukuman agar setiap keputusan tetap transparan."
+          },
+          {
+            "type": "separator",
+            "divider": true,
+            "spacing": "small"
+          },
+          {
+            "type": "text",
+            "content": "### <a:staff_community_galaxy:1582616441801408652><@&1582087611768381581>\n`01` **Promosi & Invite** — Menyebarkan *invite link* server melalui media sosial, grup, atau komunitas lain.\n`02` **Menyambut Member Baru** — Menyapa member baru dan mengarahkan mereka agar cepat betah.\n`03` **Meramaikan Suasana** — Memancing obrolan awal agar *chat* selalu hidup dan hangat.\n`04` **Membuat Pengumuman** — Menulis dan merapikan info resmi server (jadwal acara, pembaruan, & info penting).\n\n### <a:staff_creative_galaxy:1582616449652883536> <@&1582088702782480397>\n`01` **Konsep & Ide Konten** — Merancang ide konten menarik untuk menjaga interaksi di dalam maupun luar server.\n`02` **Produksi & Editing** — Mengeksekusi pembuatan konten, termasuk proses *editing* foto maupun video.\n`03` **Desain Poster** — Mendesain poster acara (*mabar*, *nobar*, turnamen, *giveaway*) serta poster hari-hari besar.\n\n-# <:general_welcome_1:1582303849790701638> Hormati seluruh jajaran staf DELASTRO'S • Hubungi tiket resmi jika membutuhkan bantuan."
+          }
+        ]
+      }
+    }
+  }
+}

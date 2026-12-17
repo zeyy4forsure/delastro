@@ -1,0 +1,25 @@
+{
+  "1464556652450807822": {
+    "config": {
+      "dmOnPunish": true,
+      "trackAuditLog": true,
+      "updatedAt": "2026-12-16T04:00:32.399Z",
+      "updatedBy": "1562010226905976895",
+      "announceChannelId": "1582388274389848296"
+    },
+    "nextCaseId": 2,
+    "cases": [
+      {
+        "caseId": 1,
+        "action": "kick",
+        "targetId": "1501446168285155338",
+        "targetTag": "CIEL#4406",
+        "moderatorId": "1562010226905976895",
+        "moderatorTag": "lunatic_0866",
+        "reason": "Tidak ada alasan yang dicantumkan.",
+        "source": "audit_log",
+        "createdAt": "2026-12-16T07:22:28.319Z"
+      }
+    ]
+  }
+}
