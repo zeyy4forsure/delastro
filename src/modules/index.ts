@@ -6,6 +6,7 @@ import { donationsModule } from "./donations/index.js";
 import { guideModule } from "./guide/index.js";
 import { moderationModule } from "./moderation/index.js";
 import { recruitmentModule } from "./recruitment/index.js";
+import { roleInfoModule } from "./roleinfo/index.js";
 import { rolesModule } from "./roles/index.js";
 import { staffModule } from "./staff/index.js";
 import { staffLogModule } from "./stafflog/index.js";
@@ -35,5 +36,6 @@ export const modules: ReadonlyArray<BotModule> = [
   tagRoleModule,
   donationsModule,
   guideModule,
+  roleInfoModule,
   webModule,
 ];
