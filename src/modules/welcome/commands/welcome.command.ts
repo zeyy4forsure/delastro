@@ -13,12 +13,14 @@ import {
 } from "../../../shared/embeds.js";
 import {
   GENERAL_WELCOME_EMOJI_1,
+  GUIDE_WELCOME_EMOJI_NAME,
   getWelcomeGuildConfig,
   hasPlainSendPermissions,
   hasWelcomeSendPermissions,
   isSupportedWelcomeChannel,
   resetWelcomeChannelConfig,
   resolveWelcomeChannel,
+  ROLEINFO_WELCOME_EMOJI_NAME,
   ROLES_EMOJI_NAME,
   RULES_EMOJI_NAME,
   sendGeneralWelcomeMessage,
@@ -82,7 +84,7 @@ export const welcomeCommand = defineCommand({
       sub
         .setName("set-links")
         .setDescription(
-          "Atur channel Rules, About Us, dan Take Role yang tampil di kartu welcome.",
+          "Atur channel Rules, About Us, Take Role, Server Guide, & Role Info di kartu welcome.",
         )
         .addChannelOption((opt) =>
           opt
@@ -106,6 +108,24 @@ export const welcomeCommand = defineCommand({
           opt
             .setName("roles")
             .setDescription("Channel ambil role (Take Role)")
+            .addChannelTypes(
+              ChannelType.GuildText,
+              ChannelType.GuildAnnouncement,
+            ),
+        )
+        .addChannelOption((opt) =>
+          opt
+            .setName("guide")
+            .setDescription("Channel panduan server (Server Guide)")
+            .addChannelTypes(
+              ChannelType.GuildText,
+              ChannelType.GuildAnnouncement,
+            ),
+        )
+        .addChannelOption((opt) =>
+          opt
+            .setName("role-info")
+            .setDescription("Channel informasi role (Role Info)")
             .addChannelTypes(
               ChannelType.GuildText,
               ChannelType.GuildAnnouncement,
@@ -295,6 +315,8 @@ export const welcomeCommand = defineCommand({
       const rules = interaction.options.getChannel("rules");
       const about = interaction.options.getChannel("about");
       const roles = interaction.options.getChannel("roles");
+      const guide = interaction.options.getChannel("guide");
+      const roleInfo = interaction.options.getChannel("role-info");
 
       if (clear) {
         await setWelcomeQuickLinksConfig(
@@ -313,12 +335,12 @@ export const welcomeCommand = defineCommand({
         return;
       }
 
-      if (!rules && !about && !roles) {
+      if (!rules && !about && !roles && !guide && !roleInfo) {
         await interaction.editReply({
           embeds: [
             createErrorEmbed(
               "Belum Ada Channel Dipilih",
-              "Pilih minimal satu opsi (`rules`, `about`, atau `roles`), atau isi `clear: true` untuk menghapus semua link.",
+              "Pilih minimal satu opsi (`rules`, `about`, `roles`, `guide`, atau `role-info`), atau isi `clear: true` untuk menghapus semua link.",
             ),
           ],
         });
@@ -330,6 +352,8 @@ export const welcomeCommand = defineCommand({
         rulesChannelId: rules ? rules.id : existing.rulesChannelId,
         aboutChannelId: about ? about.id : existing.aboutChannelId,
         rolesChannelId: roles ? roles.id : existing.rolesChannelId,
+        guideChannelId: guide ? guide.id : existing.guideChannelId,
+        roleInfoChannelId: roleInfo ? roleInfo.id : existing.roleInfoChannelId,
       };
 
       await setWelcomeQuickLinksConfig(
@@ -340,6 +364,8 @@ export const welcomeCommand = defineCommand({
 
       const rulesEmoji = ctx.emojis.format(RULES_EMOJI_NAME, "🛡️");
       const rolesEmoji = ctx.emojis.format(ROLES_EMOJI_NAME, "💎");
+      const guideEmoji = ctx.emojis.format(GUIDE_WELCOME_EMOJI_NAME, "🧭");
+      const roleInfoEmoji = ctx.emojis.format(ROLEINFO_WELCOME_EMOJI_NAME, "🎭");
       const summary = [
         updatedLinks.rulesChannelId
           ? `${rulesEmoji} **Rules:** <#${updatedLinks.rulesChannelId}>`
@@ -349,6 +375,12 @@ export const welcomeCommand = defineCommand({
           : null,
         updatedLinks.rolesChannelId
           ? `${rolesEmoji} **Take Role:** <#${updatedLinks.rolesChannelId}>`
+          : null,
+        updatedLinks.guideChannelId
+          ? `${guideEmoji} **Server Guide:** <#${updatedLinks.guideChannelId}>`
+          : null,
+        updatedLinks.roleInfoChannelId
+          ? `${roleInfoEmoji} **Role Info:** <#${updatedLinks.roleInfoChannelId}>`
           : null,
       ]
         .filter(Boolean)
@@ -390,6 +422,8 @@ export const welcomeCommand = defineCommand({
       const links = saved?.links;
       const rulesEmoji = ctx.emojis.format(RULES_EMOJI_NAME, "🛡️");
       const rolesEmoji = ctx.emojis.format(ROLES_EMOJI_NAME, "💎");
+      const guideEmoji = ctx.emojis.format(GUIDE_WELCOME_EMOJI_NAME, "🧭");
+      const roleInfoEmoji = ctx.emojis.format(ROLEINFO_WELCOME_EMOJI_NAME, "🎭");
       const linkSummary = [
         links?.rulesChannelId
           ? `${rulesEmoji} Rules: <#${links.rulesChannelId}>`
@@ -397,6 +431,12 @@ export const welcomeCommand = defineCommand({
         links?.aboutChannelId ? `📘 About Us: <#${links.aboutChannelId}>` : null,
         links?.rolesChannelId
           ? `${rolesEmoji} Take Role: <#${links.rolesChannelId}>`
+          : null,
+        links?.guideChannelId
+          ? `${guideEmoji} Server Guide: <#${links.guideChannelId}>`
+          : null,
+        links?.roleInfoChannelId
+          ? `${roleInfoEmoji} Role Info: <#${links.roleInfoChannelId}>`
           : null,
       ]
         .filter(Boolean)

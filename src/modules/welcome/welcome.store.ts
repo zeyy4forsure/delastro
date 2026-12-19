@@ -4,6 +4,8 @@ export interface WelcomeQuickLinks {
   rulesChannelId?: string;
   aboutChannelId?: string;
   rolesChannelId?: string;
+  guideChannelId?: string;
+  roleInfoChannelId?: string;
 }
 
 export interface WelcomeGuildConfig {

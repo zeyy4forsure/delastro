@@ -51,6 +51,8 @@ const GOODBYE_BANNER_FILENAME = "goodbye-banner.gif";
 
 export const RULES_EMOJI_NAME = "rules_galaxy";
 export const ROLES_EMOJI_NAME = "roles_galaxy";
+export const GUIDE_WELCOME_EMOJI_NAME = "guide_galaxy";
+export const ROLEINFO_WELCOME_EMOJI_NAME = "info_user_galaxy";
 export const STATUS_JOIN_EMOJI_NAME = "status_join";
 export const STATUS_LEAVE_EMOJI_NAME = "status_leave";
 export const INFO_USER_EMOJI_NAME = "info_user_galaxy";
@@ -391,6 +393,40 @@ export function buildWelcomeContainer(
         .setEmoji(rolesButtonEmoji)
         .setStyle(ButtonStyle.Link)
         .setURL(buildChannelUrl(guild.id, links.rolesChannelId)),
+    );
+  }
+
+  if (links?.guideChannelId) {
+    const guideTextEmoji =
+      emojis?.format(GUIDE_WELCOME_EMOJI_NAME, "🧭") ?? "🧭";
+    const guideButtonEmoji =
+      emojis?.forButton(GUIDE_WELCOME_EMOJI_NAME, "🧭") ?? "🧭";
+    linkLines.push(
+      `${guideTextEmoji} Baca panduan di <#${links.guideChannelId}>`,
+    );
+    buttons.push(
+      new ButtonBuilder()
+        .setLabel("Server Guide")
+        .setEmoji(guideButtonEmoji)
+        .setStyle(ButtonStyle.Link)
+        .setURL(buildChannelUrl(guild.id, links.guideChannelId)),
+    );
+  }
+
+  if (links?.roleInfoChannelId) {
+    const roleInfoTextEmoji =
+      emojis?.format(ROLEINFO_WELCOME_EMOJI_NAME, "🎭") ?? "🎭";
+    const roleInfoButtonEmoji =
+      emojis?.forButton(ROLEINFO_WELCOME_EMOJI_NAME, "🎭") ?? "🎭";
+    linkLines.push(
+      `${roleInfoTextEmoji} Info lengkap role di <#${links.roleInfoChannelId}>`,
+    );
+    buttons.push(
+      new ButtonBuilder()
+        .setLabel("Role Info")
+        .setEmoji(roleInfoButtonEmoji)
+        .setStyle(ButtonStyle.Link)
+        .setURL(buildChannelUrl(guild.id, links.roleInfoChannelId)),
     );
   }
 
