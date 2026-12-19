@@ -26,7 +26,10 @@ export interface LevelRoleReward {
 
 export interface LevelingConfig {
   enabled: boolean;
+  /** @deprecated Fallback lama jika channel chat/voice belum dipisah */
   levelUpChannelId?: string;
+  chatLevelUpChannelId?: string;
+  voiceLevelUpChannelId?: string;
   boosterMultiplier: number;
   stackRoles: boolean;
   chatCooldownSec: number;

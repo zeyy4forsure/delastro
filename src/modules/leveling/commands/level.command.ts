@@ -34,7 +34,20 @@ export const levelCommand = defineCommand({
     .addSubcommand((sub) =>
       sub
         .setName("set-channel")
-        .setDescription("Atur channel khusus notifikasi naik level (level-up).")
+        .setDescription(
+          "Atur channel notifikasi naik level terpisah untuk Chat & Voice.",
+        )
+        .addStringOption((opt) =>
+          opt
+            .setName("track")
+            .setDescription("Pilih notifikasi untuk Chat Level, Voice Level, atau Keduanya")
+            .addChoices(
+              { name: "💬 Chat Level-Up", value: "chat" },
+              { name: "🎙️ Voice Level-Up", value: "voice" },
+              { name: "✨ Keduanya (Chat & Voice)", value: "both" },
+            )
+            .setRequired(true),
+        )
         .addChannelOption((opt) =>
           opt
             .setName("channel")
@@ -47,7 +60,7 @@ export const levelCommand = defineCommand({
         .addBooleanOption((opt) =>
           opt
             .setName("clear")
-            .setDescription("Set true untuk mematikan notifikasi level-up"),
+            .setDescription("Set true untuk mematikan notifikasi pada track pilihan"),
         ),
     )
     .addSubcommand((sub) =>
@@ -174,15 +187,32 @@ export const levelCommand = defineCommand({
     const data = getLevelingGuildData(guild.id);
 
     if (sub === "set-channel") {
+      const trackChoice = interaction.options.getString("track", true) as
+        | LevelTrack
+        | "both";
       const clear = interaction.options.getBoolean("clear") ?? false;
       const channel = interaction.options.getChannel("channel");
 
+      const trackLabel =
+        trackChoice === "chat"
+          ? "💬 Chat Level-Up"
+          : trackChoice === "voice"
+            ? "🎙️ Voice Level-Up"
+            : "✨ Chat & Voice Level-Up";
+
       if (clear) {
-        data.config.levelUpChannelId = undefined;
+        if (trackChoice === "chat" || trackChoice === "both") {
+          data.config.chatLevelUpChannelId = undefined;
+        }
+        if (trackChoice === "voice" || trackChoice === "both") {
+          data.config.voiceLevelUpChannelId = undefined;
+        }
+        if (trackChoice === "both") {
+          data.config.levelUpChannelId = undefined;
+        }
         await saveLevelingGuildData(guild.id, data);
         await interaction.editReply({
-          content:
-            "🔕 Notifikasi level-up telah dinonaktifkan (XP & reward role tetap berjalan).",
+          content: `🔕 Notifikasi **${trackLabel}** telah dinonaktifkan (XP & reward role tetap berjalan).`,
         });
         return;
       }
@@ -195,11 +225,16 @@ export const levelCommand = defineCommand({
         return;
       }
 
-      data.config.levelUpChannelId = channel.id;
+      if (trackChoice === "chat" || trackChoice === "both") {
+        data.config.chatLevelUpChannelId = channel.id;
+      }
+      if (trackChoice === "voice" || trackChoice === "both") {
+        data.config.voiceLevelUpChannelId = channel.id;
+      }
       await saveLevelingGuildData(guild.id, data);
 
       await interaction.editReply({
-        content: `✅ Channel notifikasi **Level Up** berhasil diatur ke <#${channel.id}>!`,
+        content: `✅ Channel notifikasi **${trackLabel}** berhasil diatur ke <#${channel.id}>!`,
       });
       return;
     }
@@ -374,6 +409,11 @@ export const levelCommand = defineCommand({
           ? data.config.ignoredChannelIds.map((id) => `<#${id}>`).join(", ")
           : "*Tidak ada*";
 
+      const chatCh =
+        data.config.chatLevelUpChannelId ?? data.config.levelUpChannelId;
+      const voiceCh =
+        data.config.voiceLevelUpChannelId ?? data.config.levelUpChannelId;
+
       const card = new ContainerBuilder()
         .setAccentColor(BRAND.COLORS.PRIMARY)
         .addTextDisplayComponents(
@@ -382,7 +422,8 @@ export const levelCommand = defineCommand({
               `-# ✦ ${guild.name} • Dual Leveling Config`,
               "### ⚙️ Status Sistem Leveling (Chat & Voice)",
               `• **Status:** ${data.config.enabled ? "✅ Aktif" : "⏸️ Nonaktif"}`,
-              `• **Channel Level-Up:** ${data.config.levelUpChannelId ? `<#${data.config.levelUpChannelId}>` : "*Belum diatur (`/level set-channel`)*"}`,
+              `• **Channel Level-Up Chat:** ${chatCh ? `<#${chatCh}>` : "*Belum diatur (`/level set-channel`)*"}`,
+              `• **Channel Level-Up Voice:** ${voiceCh ? `<#${voiceCh}>` : "*Belum diatur (`/level set-channel`)*"}`,
               `• **Bonus Server Booster:** **${data.config.boosterMultiplier}x XP**`,
               `• **Mode Role Reward:** **${data.config.stackRoles ? "Stack (semua role disimpan)" : "Replace"}**`,
               `• **Chat Cooldown:** \`${data.config.chatCooldownSec} detik\``,

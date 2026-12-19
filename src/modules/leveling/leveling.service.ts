@@ -352,6 +352,11 @@ export async function awardXp(options: {
       ctx,
     });
 
+    const targetChannelId =
+      track === "chat"
+        ? (data.config.chatLevelUpChannelId ?? data.config.levelUpChannelId)
+        : (data.config.voiceLevelUpChannelId ?? data.config.levelUpChannelId);
+
     await sendLevelUpNotification({
       guild,
       member,
@@ -359,7 +364,7 @@ export async function awardXp(options: {
       newLevel,
       isBooster,
       grantedRoleIds,
-      channelId: data.config.levelUpChannelId,
+      channelId: targetChannelId,
       ctx,
     });
   }
