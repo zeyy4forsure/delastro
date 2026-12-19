@@ -47,6 +47,7 @@ export const roleInfoPublicSelectHandler = defineStringSelect({
     await interaction.reply({
       components: [detailCard],
       flags: MessageFlags.IsComponentsV2 | MessageFlags.Ephemeral,
+      allowedMentions: { parse: [] },
     });
 
     // Reset state dropdown pada panel publik
