@@ -1,6 +1,6 @@
 import { JsonKeyValueStore } from "../../core/storage.js";
 
-export const ROLEINFO_EMOJI_NAME = "roles_galaxy";
+export const ROLEINFO_EMOJI_NAME = "roleinfo_galaxy";
 
 export const ROLEINFO_CUSTOM_IDS = {
   PUBLIC_SELECT: "roleinfo:select",
@@ -42,6 +42,7 @@ export const ROLEINFO_ICON_CHOICES: ReadonlyArray<{
   readonly emojiName: string;
   readonly fallback: string;
 }> = [
+  { name: "🪪 Role Info / Direktori", emojiName: "roleinfo_galaxy", fallback: "🪪" },
   { name: "🎭 Role Hub / Umum", emojiName: "roles_galaxy", fallback: "🎭" },
   { name: "👑 Staff / Management", emojiName: "staff_owner_galaxy", fallback: "👑" },
   { name: "🛡️ Admin / Moderasi", emojiName: "staff_admin_galaxy", fallback: "🛡️" },
