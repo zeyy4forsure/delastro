@@ -4,6 +4,7 @@ import { boosterModule } from "./booster/index.js";
 import { coreModule } from "./core/index.js";
 import { donationsModule } from "./donations/index.js";
 import { guideModule } from "./guide/index.js";
+import { levelingModule } from "./leveling/index.js";
 import { moderationModule } from "./moderation/index.js";
 import { recruitmentModule } from "./recruitment/index.js";
 import { roleInfoModule } from "./roleinfo/index.js";
@@ -37,5 +38,6 @@ export const modules: ReadonlyArray<BotModule> = [
   donationsModule,
   guideModule,
   roleInfoModule,
+  levelingModule,
   webModule,
 ];
