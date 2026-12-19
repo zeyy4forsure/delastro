@@ -1,5 +1,10 @@
-import { MessageFlags } from "discord.js";
+import { AttachmentBuilder, MessageFlags } from "discord.js";
 import { defineModal, defineStringSelect } from "../../../core/types.js";
+import { renderStaffBanner } from "../../staff/staff-banner.renderer.js";
+import {
+  buildStaffDirectoryContainer,
+  getStaffGuildData,
+} from "../../staff/staff.service.js";
 import {
   buildRoleInfoDetailContainer,
   buildRoleInfoEditorModal,
@@ -17,6 +22,7 @@ import {
 /**
  * 1. Dropdown publik di panel Role Info -> tampilkan kartu detail V2 ephemeral
  *    + reset pilihan dropdown agar user bisa langsung klik kategori yang sama lagi.
+ *    Khusus kategori `staff_management`, langsung ikut menampilkan kartu Live Staff Directory.
  */
 export const roleInfoPublicSelectHandler = defineStringSelect({
   customIdPrefix: ROLEINFO_CUSTOM_IDS.PUBLIC_SELECT,
@@ -44,11 +50,38 @@ export const roleInfoPublicSelectHandler = defineStringSelect({
       ctx,
     );
 
-    await interaction.reply({
-      components: [detailCard],
-      flags: MessageFlags.IsComponentsV2 | MessageFlags.Ephemeral,
-      allowedMentions: { parse: [] },
-    });
+    if (category.id === "staff_management") {
+      await interaction.deferReply({ flags: MessageFlags.Ephemeral });
+
+      await interaction.editReply({
+        components: [detailCard],
+        flags: MessageFlags.IsComponentsV2,
+        allowedMentions: { parse: [] },
+      });
+
+      const staffData = getStaffGuildData(interaction.guild.id);
+      const [staffDirectoryCard, staffBannerBuf] = await Promise.all([
+        buildStaffDirectoryContainer(interaction.guild, staffData, ctx.emojis),
+        renderStaffBanner(),
+      ]);
+
+      const staffBannerAttachment = new AttachmentBuilder(staffBannerBuf, {
+        name: "delastro-staff-directory.png",
+      });
+
+      await interaction.followUp({
+        components: [staffDirectoryCard],
+        files: [staffBannerAttachment],
+        flags: MessageFlags.IsComponentsV2 | MessageFlags.Ephemeral,
+        allowedMentions: { parse: [] },
+      });
+    } else {
+      await interaction.reply({
+        components: [detailCard],
+        flags: MessageFlags.IsComponentsV2 | MessageFlags.Ephemeral,
+        allowedMentions: { parse: [] },
+      });
+    }
 
     // Reset state dropdown pada panel publik
     const freshPanel = buildRoleInfoPanelContainer(
